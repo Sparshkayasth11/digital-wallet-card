@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slate Wallet — Metal Card Experience</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="phone-frame">
+    <!-- Top Header -->
+    <header class="top-controls">
+      <button type="button" class="icon-circle-btn" id="headerBackBtn" title="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      </button>
+
+      <div class="tier-pills" id="tierPills">
+        <button type="button" class="tier-pill active" data-tier="platinum">Platinum</button>
+        <button type="button" class="tier-pill" data-tier="silver">Silver</button>
+        <button type="button" class="tier-pill" data-tier="gold">Gold</button>
+      </div>
+
+      <button type="button" class="icon-circle-btn visible" id="soundToggleBtn" title="Toggle printer sound">🔊</button>
+    </header>
+
+    <!-- SCREEN 1: TIER SELECTION -->
+    <section class="view active" id="tierView">
+      <div class="tier-header">
+        <span class="edition-badge" id="editionBadge">AEROSPACE TITANIUM</span>
+        <h1 id="tierTitle">Platinum</h1>
+        <p id="tierFee">$199<span>/year</span></p>
+      </div>
+
+      <div class="card-stage" id="cardStage">
+        <div class="metal-card portrait platinum" id="showcaseCard">
+          <div class="brushed-grain"></div>
+          <div class="holo-sheen"></div>
+
+          <div class="card-col-left">
+            <span class="card-brand-vert">SLATE METAL</span>
+            <svg class="nfc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8.5 14.5A3.5 3.5 0 0 1 8.5 9.5"/>
+              <path d="M12 17a7 7 0 0 1 0-10"/>
+              <path d="M15.5 19.5a10.5 10.5 0 0 1 0-15"/>
+            </svg>
+          </div>
+
+          <div class="card-col-right">
+            <div class="visa-mark">VISA</div>
+            <div class="emv-chip">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <span class="swipe-hint">Tap or swipe card to switch finish</span>
+      </div>
+
+      <div class="bottom-cta-area">
+        <button type="button" class="pill-dark-btn" id="chooseTierBtn">Choose Platinum</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CONFIRM ORDER -->
+    <section class="view" id="confirmView">
+      <div class="screen-heading">
+        <h2>Confirm order</h2>
+        <p>Review your custom metal card before payment.</p>
+      </div>
+
+      <div class="metal-card landscape platinum" id="confirmCard">
+        <div class="brushed-grain"></div>
+        <div class="holo-sheen"></div>
+        <div class="landscape-top">
+          <div class="emv-chip landscape-chip">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="visa-mark">VISA</div>
+        </div>
+        <div class="landscape-bottom">
+          <div>
+            <small class="card-micro-label">CARDHOLDER</small>
+            <div class="card-holder-text">SPARSH SRIVASTAVA</div>
+          </div>
+          <span class="card-brand-horiz">SLATE METAL</span>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>Card Edition</span>
+          <strong id="sumCardName">Platinum Metal</strong>
+        </div>
+        <div class="summary-row">
+          <span>Annual Membership</span>
+          <strong id="sumAnnualFee">$199.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Express Delivery</span>
+          <strong class="green-tag">Free • 5–7 days</strong>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total due today</span>
+          <strong id="sumTotal">$199.00</strong>
+        </div>
+      </div>
+
+      <div class="bottom-cta-area">
+        <button type="button" class="pill-dark-btn" id="payOrderBtn">Order $199.00</button>
+        <div class="secure-note">
+          <span>🔒</span>
+          <span>256-bit encrypted • Instant virtual card active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: POS TERMINAL TAP & ORDER PLACED -->
+    <section class="view center-view" id="placedView">
+      <div class="pos-hero">
+        <div class="tap-mini-card platinum" id="posTapCard">
+          <span>SLATE</span>
+          <strong>VISA</strong>
+        </div>
+        <div class="mini-pos-body">
+          <div class="mini-pos-lcd">
+            <span class="lcd-pulse"></span>
+            <span id="posStatusText">HOLD NEAR READER</span>
+          </div>
+          <div class="mini-pos-keys">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="placed-details" id="placedDetails">
+        <div class="check-pill">✓ Payment Verified</div>
+        <h1>Order placed</h1>
+        <p class="placed-sub">Your card is queued for precision laser engraving.</p>
+
+        <div class="placed-meta">
+          <div>
+            <small>Amount Paid</small>
+            <strong id="placedPaid">$199.00</strong>
+          </div>
+          <div class="meta-divider"></div>
+          <div>
+            <small>Estimated Arrival</small>
+            <strong>5–7 business days</strong>
+          </div>
+        </div>
+
+        <button type="button" class="receipt-outline-btn" id="viewReceiptBtn">
+          <span>🧾</span>
+          <span>Print &amp; view receipt</span>
+        </button>
+        <button type="button" class="pill-dark-btn" id="doneFromPlacedBtn">Done</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: BILLING MACHINE & THERMAL RECEIPT -->
+    <section class="view" id="receiptView">
+      <!-- Realistic Billing / POS Printer Unit -->
+      <div class="billing-machine">
+        <div class="machine-top-cap">
+          <span class="machine-brand">SLATE POS-900</span>
+          <div class="machine-leds">
+            <span class="led green"></span>
+            <span class="led amber" id="printerLed"></span>
+          </div>
+        </div>
+        <div class="machine-lcd" id="machineLcd">PRINTING RECEIPT...</div>
+        <div class="paper-exit-slot">
+          <div class="serrated-blade"></div>
+        </div>
+      </div>
+
+      <!-- Receipt Roll Exiting Machine -->
+      <div class="receipt-chute">
+        <div class="thermal-paper" id="thermalPaper">
+          <div class="paper-header">
+            <span class="receipt-logo">SLATE</span>
+            <span class="receipt-tx" id="rcptTxId">TXN #84920</span>
+          </div>
+          <div class="receipt-date" id="rcptDate">05 DEC 2026 • 13:55 IST</div>
+
+          <div class="receipt-dash">----------------------------------</div>
+
+          <div class="receipt-line">
+            <span id="rcptItemLabel">Platinum metal card</span>
+            <strong id="rcptItemPrice">$199.00</strong>
+          </div>
+          <div class="receipt-line">
+            <span>Laser engraving</span>
+            <span>Included</span>
+          </div>
+          <div class="receipt-line">
+            <span>Priority shipping</span>
+            <span>$0.00</span>
+          </div>
+
+          <div class="receipt-dash">----------------------------------</div>
+
+          <div class="receipt-line receipt-total">
+            <span>TOTAL PAID</span>
+            <span id="rcptTotal">$199.00</span>
+          </div>
+
+          <div class="stamp-row">
+            <span class="auth-code">AUTH: 094821</span>
+            <div class="paid-stamp" id="paidStamp">PAID</div>
+          </div>
+
+          <div class="barcode"></div>
+          <p class="receipt-thanks">Thank you for choosing Slate</p>
+        </div>
+      </div>
+
+      <div class="receipt-actions">
+        <button type="button" class="pill-light-btn" id="printAgainBtn">↻ Reprint receipt</button>
+        <button type="button" class="pill-dark-btn" id="doneFromReceiptBtn">Done</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
