@@ -142,6 +142,8 @@ showcaseCard.addEventListener("mouseleave", () => {
 
 // Click or Swipe Card to Switch Tiers
 let touchStartX = 0;
+let suppressNextCardClick = false;
+let cardClickSuppressionTimer;
 showcaseCard.addEventListener("touchstart", (e) => {
   touchStartX = e.changedTouches[0].screenX;
 });
@@ -149,6 +151,11 @@ showcaseCard.addEventListener("touchstart", (e) => {
 showcaseCard.addEventListener("touchend", (e) => {
   const diff = e.changedTouches[0].screenX - touchStartX;
   if (Math.abs(diff) > 35) {
+    clearTimeout(cardClickSuppressionTimer);
+    suppressNextCardClick = true;
+    cardClickSuppressionTimer = setTimeout(() => {
+      suppressNextCardClick = false;
+    }, 500);
     const dir = diff < 0 ? 1 : -1;
     const nextIdx = (tierOrder.indexOf(selectedTier) + dir + tierOrder.length) % tierOrder.length;
     applyTier(tierOrder[nextIdx]);
@@ -156,6 +163,12 @@ showcaseCard.addEventListener("touchend", (e) => {
 });
 
 showcaseCard.addEventListener("click", () => {
+  if (suppressNextCardClick) {
+    suppressNextCardClick = false;
+    clearTimeout(cardClickSuppressionTimer);
+    return;
+  }
+
   const nextIndex = (tierOrder.indexOf(selectedTier) + 1) % tierOrder.length;
   showcaseCard.style.transform = "scale(0.95)";
   setTimeout(() => {
